@@ -17,14 +17,8 @@ that drive them. It is a web prototype, not the compositor: the real binary has 
 
 ## What you can try
 
-The prototype lives in [`plans/prototype/`](plans/prototype/index.html). Serve the
-directory, then open the printed URL:
-
-```sh
-python3 -m http.server 8712 --directory plans/prototype
-```
-
-Then visit `http://127.0.0.1:8712/` and use the rail:
+The prototype lives in [`plans/prototype/`](plans/prototype/index.html). Start it from
+the Quick start section below, then use the rail:
 
 | Control | `beam.conf` key | What it changes in the model |
 |---|---|---|
@@ -67,6 +61,16 @@ prototype page itself.
 | Event loop | `poll()` on the X connection number | No `libev`; one timer drives fades without a busy spin |
 | Tests | `blood test --engine vm` plus `Xvfb` scripts | Pure modules run headless; runtime proof stays off the live display |
 | Prototype | Plain HTML, CSS, ES modules | Opens from disk and deploys as static files, with no build step |
+
+## Quick start
+
+```sh
+python3 -m http.server 8712 --directory plans/prototype
+```
+
+Open `http://127.0.0.1:8712/`. The page has no build step and no external dependency.
+The real compositor build command (`blood build beam.main -o ./beam`) arrives with the
+`cli-loop` card; today the scaffold only passes `blood check`.
 
 ## Prototype verification
 
