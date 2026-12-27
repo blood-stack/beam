@@ -1,0 +1,17 @@
+Package {
+    name: "beam"
+    version: "0.1.0"
+    entry: "beam.main"
+    deps: []
+    ffi: Ffi {
+        symbols: [
+            "X*", "gl*", "egl*", "shm*",
+            "memcpy", "memset", "poll", "clock_gettime",
+            "signal", "fork", "setsid", "getpid", "chdir", "close",
+            "beam_x_error_handler", "beam_on_signal"
+        ]
+        linux: Link {
+            libs: ["X11", "Xcomposite", "Xdamage", "Xfixes", "Xrender", "Xrandr", "Xext", "GL", "EGL", "GLESv2", "m"]
+        }
+    }
+}

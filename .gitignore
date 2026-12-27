@@ -1,0 +1,6 @@
+/beam
+/build
+*.log
+.blood/
+*.ppm
+*.xwd

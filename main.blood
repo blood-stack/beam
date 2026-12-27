@@ -1,0 +1,7 @@
+namespace beam
+
+/// Entry stub. The `cli-loop` card replaces this with argument parsing, config loading,
+/// and the backend event loop.
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    0u8
+}
