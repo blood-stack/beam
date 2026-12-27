@@ -1,6 +1,6 @@
 # Beam publish prototype
 
-Status: proposed (not built). Owner: Kevin. Derived from
+Status: built (prototype and captures). Owner: Kevin. Derived from
 [`beam-compositor.md`](beam-compositor.md).
 
 ## Why
@@ -35,7 +35,7 @@ One self-contained prototype site under `plans/prototype/` that:
 - No fabricated screenshot of a terminal or window manager.
 - No Vercel deploy, no new GitHub repository, no push, until the publish gate
   below is approved.
-- No external JS/CSS dependencies and no build step; the page opens from disk.
+- No external JS/CSS dependencies and no build step; any static server can host it.
 
 ## The screen
 
@@ -70,11 +70,13 @@ Interaction rules:
 |---|---|
 | `plans/prototype/index.html` | Desktop stage, control rail, config strip. |
 | `plans/prototype/style.css` | Dark desktop, control rail, responsive phone layout. |
+| `plans/prototype/model.mjs` | Pure config text, damage coalescing and fade step. |
 | `plans/prototype/app.js` | Config state, effect application, config text, damage rects. |
 | `plans/prototype/wallpaper.svg` | Tracked wallpaper, no remote image. |
+| `plans/prototype/social.html` | 1280x640 card composed from the captured page. |
 | `plans/prototype-checks/effects.test.mjs` | Pure-function tests for config text, rect coalescing, fade step. |
-| `screenshots/desktop-prototype.png` | Playwright capture, 1440x900. |
-| `screenshots/phone-prototype.png` | Playwright capture, 390x844. |
+| `assets/desktop-prototype.png` | Playwright capture, 1440x900. |
+| `assets/phone-prototype.png` | Playwright capture, 390x844. |
 | `assets/social-preview.png` | 1280x640 card, under 1 MB. |
 | `README.md` | Landing page, labelled prototype. |
 
@@ -99,7 +101,7 @@ shard table of `beam-compositor.md`.
 
 ## Verification
 
-- `node --test plans/prototype-checks/effects.test.mjs` exits 0.
+- `node --test plans/prototype-checks/effects.test.mjs` exits 0 (verified: 7 tests pass).
 - `python3 -m http.server` (or `pnpm start` if a server is added) serves the
   page; Playwright captures both screenshots from the real page.
 - `identify`/`file` confirms screenshot dimensions and social-preview size.

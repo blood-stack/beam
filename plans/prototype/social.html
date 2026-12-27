@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BEAM social preview</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      width: 1280px;
+      height: 640px;
+      padding: 56px 64px 96px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 520px;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      background:
+        radial-gradient(90% 120% at 80% 10%, oklch(0.32 0.07 65 / 0.28), transparent 60%),
+        radial-gradient(120% 120% at 0% 100%, oklch(0.24 0.04 250 / 0.7), transparent 65%),
+        var(--ink);
+      overflow: hidden;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand h1 {
+      font-size: 112px;
+      letter-spacing: 0.2em;
+    }
+
+    .brand .ray {
+      height: 96px;
+    }
+
+    .lede {
+      margin: 8px 0 0;
+      max-width: 34ch;
+      font-size: 30px;
+      line-height: 1.3;
+      font-style: italic;
+    }
+
+    .sub {
+      margin: 22px 0 0;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .effects {
+      margin: 18px 0 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .shot {
+      position: relative;
+      height: 300px;
+      border: 1px solid oklch(0.82 0.13 74 / 0.5);
+      background-image: url("../../assets/desktop-prototype.png");
+      background-repeat: no-repeat;
+      background-size: 770px auto;
+      background-position: -22px -78px;
+      box-shadow: 0 30px 80px -30px oklch(0 0 0 / 0.9);
+      align-self: center;
+    }
+
+    .shot::after {
+      content: "MODEL";
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      padding: 4px 7px;
+      background: oklch(0.14 0.02 258 / 0.85);
+      border: 1px solid oklch(0.82 0.13 74 / 0.4);
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    .foot {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      bottom: 32px;
+      display: flex;
+      gap: 18px;
+      align-items: baseline;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .foot strong {
+      color: var(--paper);
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand">
+      <span class="ray" aria-hidden="true"></span>
+      <h1>BEAM</h1>
+    </div>
+    <p class="lede">An X11 compositor written in Blood, replacing picom.</p>
+    <p class="sub">shadows · blur · corners · damage</p>
+    <p class="effects">blood 0.0.23 · xrender + glx plan</p>
+  </div>
+  <div class="shot" role="img" aria-label="The beam prototype page: a model desktop with shadows, blur, rounded corners, and dashed damage rectangles"></div>
+  <div class="foot">
+    <strong>Kevin-Mok/beam</strong>
+    <span>interactive model · backends not built</span>
+  </div>
+</body>
+</html>

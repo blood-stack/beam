@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEAM — X11 compositor prototype</title>
+  <meta name="description" content="An interactive model of beam's planned compositing effects: shadows, blur, rounded corners, fading and damage-clipped repaint.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0e16'/%3E%3Crect x='9' y='6' width='3' height='20' fill='%23f0a04a' transform='rotate(18 10 16)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wordmark">
+      <span class="ray" aria-hidden="true"></span>
+      <h1>BEAM</h1>
+    </div>
+    <p class="pitch">An X11 compositor written in Blood, replacing picom.</p>
+    <p class="model-badge"><span aria-hidden="true">◐</span> MODEL · backends not built</p>
+  </header>
+
+  <main>
+    <section class="stage-panel" aria-label="Composited desktop model">
+      <div class="stage" id="stage">
+        <img class="wallpaper" src="wallpaper.svg" alt="" aria-hidden="true">
+        <div class="windows" id="windows"></div>
+        <div class="clip-shade" id="clip-shade" hidden></div>
+        <div class="damage-layer" id="damage-layer" aria-hidden="true"></div>
+        <div class="stage-caption">
+          <span id="damage-count">damage: 0 rects</span>
+          <span class="caption-right">model canvas 1280×720</span>
+        </div>
+      </div>
+      <p class="stage-note">
+        Click a window to focus it. Close one to watch the fade step.
+        Every effect is a model of a <code>beam.conf</code> key, not the C backend.
+      </p>
+    </section>
+
+    <aside class="rail" aria-label="Compositor controls">
+      <div class="rail-head">
+        <span>controls</span>
+        <button type="button" class="ghost" id="restore">restore windows</button>
+      </div>
+
+      <fieldset class="control">
+        <legend>shadow</legend>
+        <label class="switch">
+          <input type="checkbox" data-key="shadow" checked>
+          <span class="lever" aria-hidden="true"></span>
+          <span class="switch-label">shadow</span>
+        </label>
+        <label class="range">
+          <span class="range-head"><span>shadow-radius</span><output data-out="shadowRadius">7</output></span>
+          <input type="range" data-key="shadowRadius" min="0" max="30" value="7">
+        </label>
+        <div class="pair">
+          <label class="range">
+            <span class="range-head"><span>shadow-offset-x</span><output data-out="shadowOffsetX">−7</output></span>
+            <input type="range" data-key="shadowOffsetX" min="-30" max="0" value="-7">
+          </label>
+          <label class="range">
+            <span class="range-head"><span>shadow-offset-y</span><output data-out="shadowOffsetY">−7</output></span>
+            <input type="range" data-key="shadowOffsetY" min="-30" max="0" value="-7">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="control">
+        <legend>corners</legend>
+        <label class="range">
+          <span class="range-head"><span>corner-radius</span><output data-out="cornerRadius">0</output></span>
+          <input type="range" data-key="cornerRadius" min="0" max="24" value="0">
+        </label>
+      </fieldset>
+
+      <fieldset class="control">
+        <legend>blur</legend>
+        <div class="seg" role="group" aria-label="blur-method">
+          <button type="button" data-blur="none">none</button>
+          <button type="button" data-blur="3x3box" class="on" aria-pressed="true">3x3box</button>
+          <button type="button" data-blur="dual_kawase">dual_kawase</button>
+        </div>
+        <label class="range">
+          <span class="range-head"><span>blur-strength</span><output data-out="blurStrength">5</output></span>
+          <input type="range" data-key="blurStrength" min="1" max="12" value="5">
+        </label>
+        <p class="micro">CSS approximation, labelled as such in the README.</p>
+      </fieldset>
+
+      <fieldset class="control">
+        <legend>opacity</legend>
+        <label class="range">
+          <span class="range-head"><span>inactive-opacity</span><output data-out="inactiveOpacity">1.0</output></span>
+          <input type="range" data-key="inactiveOpacity" min="0.3" max="1" step="0.01" value="1">
+        </label>
+        <label class="range">
+          <span class="range-head"><span>frame-opacity</span><output data-out="frameOpacity">0.7</output></span>
+          <input type="range" data-key="frameOpacity" min="0.3" max="1" step="0.01" value="0.7">
+        </label>
+      </fieldset>
+
+      <fieldset class="control">
+        <legend>motion &amp; damage</legend>
+        <label class="switch">
+          <input type="checkbox" data-key="fading">
+          <span class="lever" aria-hidden="true"></span>
+          <span class="switch-label">fading</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" data-key="useDamage" checked>
+          <span class="lever" aria-hidden="true"></span>
+          <span class="switch-label">use-damage</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" data-key="transparentClipping" checked>
+          <span class="lever" aria-hidden="true"></span>
+          <span class="switch-label">transparent-clipping</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="control">
+        <legend>backend</legend>
+        <div class="seg" role="group" aria-label="backend, display only">
+          <button type="button" data-backend="xrender" class="on" aria-pressed="true">xrender</button>
+          <button type="button" data-backend="glx">glx</button>
+          <button type="button" data-backend="egl">egl</button>
+        </div>
+        <p class="micro">Selection only. Neither backend card has been built.</p>
+      </fieldset>
+    </aside>
+  </main>
+
+  <footer class="config-strip">
+    <div class="config-head">
+      <span class="filename">beam.conf</span>
+      <button type="button" class="ghost" id="copy">copy</button>
+      <span class="copy-note" id="copy-note" role="status" aria-live="polite"></span>
+    </div>
+    <pre id="conf" tabindex="0" aria-label="Generated beam.conf"></pre>
+  </footer>
+</body>
+</html>
